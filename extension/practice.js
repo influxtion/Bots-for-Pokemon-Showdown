@@ -405,7 +405,14 @@ for (const slot of teamSlots) {
   };
 }
 
+// Chrome may cancel the navigation. Leave the session intact until pagehide.
+function warnBeforeLeaving(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
 function dispose() {
+  window.removeEventListener('beforeunload', warnBeforeLeaving);
   const previous = active;
   active = null;
   $('loading').close();
@@ -509,6 +516,7 @@ async function start() {
         $('status').textContent = requests.p1 ? 'Your turn' : trainer.name + ' is thinking…';
       },
       onEnd: (winner) => {
+        window.removeEventListener('beforeunload', warnBeforeLeaving);
         session.ended = true;
         session.cleanup = session.seat.close();
         $('confirm').close();
@@ -527,6 +535,10 @@ async function start() {
         $('again').hidden = false;
       },
     }));
+    client.lookupCommand = sim.lookupCommand;
+    client.confirmForfeit = () => {
+      if (current() && !session.ended) $('closeBattle').click();
+    };
     client.onDecision = (command) => {
       if (!current() || session.ended) return;
       try {
@@ -541,6 +553,7 @@ async function start() {
       }
     };
     setFast(fast);
+    window.addEventListener('beforeunload', warnBeforeLeaving);
     match.start();
     $('loading').close();
     window.scrollTo(0, 0);

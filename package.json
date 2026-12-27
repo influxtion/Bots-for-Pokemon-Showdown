@@ -6,7 +6,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node tests/privacy.mjs && node tests/game.cjs && node tests/lifecycle.cjs && node tests/teams.cjs && node tests/ui.cjs",
+    "test": "node tests/privacy.mjs && node tests/game.cjs && node tests/lifecycle.cjs && node tests/teams.cjs && node tests/ui.cjs && node tests/close-tab.cjs && node tests/commands.cjs",
     "test:cloud": "node tests/game.cjs foulplay foulplay-medium:gen9anythinggoes foulplay-casual:gen9ou metamon:gen9ou",
     "test:entry": "node tests/entry.cjs",
     "build": "node build.cjs"

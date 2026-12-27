@@ -9,9 +9,6 @@
   top: 0 !important;
 }
 
-.ps-room .battle-log { bottom: 0; }
-.ps-room .battle-log-add { display: none !important; }
-
 /* The client's main menu (#mainmenu, renamed #room- once the client starts) only shows when no
    battle is open: while connecting or between battles. Show a short status instead. */
 :is(#mainmenu, #room-) .mainmenuwrapper > * {
@@ -43,3 +40,27 @@ html[data-practice-state="failed"] :is(#mainmenu, #room-) .mainmenuwrapper::befo
   content: "The battle client disconnected.";
 }
 button[name="openTimer"],button[name="saveReplay"],button[name="closeAndRematch"],.replayDownloadButton,.battle-log .userlist,.battle-userlist,.battle-log .userlist-count {display:none!important}
+
+.practice-chat {
+  margin: 4px 0;
+  padding: 2px 0;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.practice-chat.message strong {
+  color: #305d93;
+}
+.practice-chat.command {
+  background: #f9fbfe;
+  border: 1px solid #aabaca;
+  border-radius: 3px;
+  padding: 5px 8px;
+}
+.dark .practice-chat.message strong {
+  color: #9ecaff;
+}
+.dark .practice-chat.command {
+  background: #393e44;
+  border-color: #626b75;
+}

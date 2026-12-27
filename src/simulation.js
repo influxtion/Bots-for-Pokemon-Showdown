@@ -1,3 +1,4 @@
+export { lookupCommand } from './commands.js';
 import { Battle, Teams, TeamValidator, extractChannelMessages, Dex } from '@pkmn/sim';
 import { TeamGenerators } from '@pkmn/randoms';
 import { LocalBot } from './simple-bots.cjs';
