@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy and credits · Showdown Bots</title>
+    <link rel="stylesheet" href="practice.css" />
+    <script src="appearance.js"></script>
+    <link rel="icon" href="icon48.png" />
+  </head>
+  <body>
+    <main class="about">
+      <img alt="Pokémon Showdown" width="146" src="client/pokemonshowdownbeta@2x.png" />
+      <h1>Privacy and credits</h1>
+      <h2>Private practice</h2>
+      <p>
+        Battles run inside the Showdown tab as Player. They don’t use your Showdown login, join a public room, publish a
+        replay or affect your rating. Closing the browser tab ends your match. The simulation and team checks run in
+        Chrome.
+      </p>
+      <h2>Teams</h2>
+      <p>
+        Choosing OU or Anything Goes lists Gen 9 teams saved in your browser and on your signed-in
+        Showdown account through an open Showdown tab. Refresh teams reloads the list. The extension
+        respects Showdown’s team sync setting and only requests a full account team when you select it.
+        Edits here never overwrite saved teams. A team you assign to a cloud opponent goes to the practice service.
+      </p>
+      <h2>Cloud and local opponents</h2>
+      <p>
+        The lobby checks service availability at
+        <a href="https://35-209-23-208.sslip.io/v1/info">Evolved’s Google Cloud host</a>. Red, Cynthia, Blue
+        and N use that service. It receives the selected bot and format, the bot’s own team and view of battle
+        events, and information revealed during play. The extension keeps your private team export and
+        unrevealed choices out of the request.
+      </p>
+      <p>
+        For the cloud connection, Chrome temporarily removes the Origin header on the embedded extension’s
+        specific session WebSocket handshake to match the desktop client. This rule does not apply to ordinary
+        pages or the public Showdown connection.
+      </p>
+      <p>
+        Brock, Barry and Youngster Joey run in Chrome. All battles can request artwork from
+        play.pokemonshowdown.com. Network services can see your IP address. The extension has no analytics or
+        battle history. Display preferences are saved locally.
+      </p>
+      <h2>Credits</h2>
+      <p>
+        Adapted from Pokémon Showdown Evolved and the
+        <a
+          href="https://github.com/smogon/pokemon-showdown-client/tree/49b54209ebee54ceb8fff62a5eb5bedf7efcf6dc"
+          >classic Showdown client</a
+        >
+        under <a href="client/LICENSE">AGPL v3</a>. Source and build notes are in the project folder.
+        Simulation and team generation use <a href="https://github.com/pkmn/ps">pkmn/ps</a> and Pokémon
+        Showdown. See the licenses for the <a href="LICENSE-simulator.txt">simulator</a>,
+        <a href="LICENSE-streams.txt">streams</a> and <a href="LICENSE-events.txt">events</a>.
+      </p>
+      <p>
+        Cloud engines by pmariglia (Foul Play) and Jake Grigsby, UT Austin RPL and contributors (Metamon,
+        Kakuna). Pokémon and trainer artwork belong to their respective owners. Backgrounds by Quanyails,
+        Vivian Zou, Jessica Valencia, Daniel Kong and LifeisDANK. This is an unofficial project.
+      </p>
+    </main>
+  </body>
+</html>

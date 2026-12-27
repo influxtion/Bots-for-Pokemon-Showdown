@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bots – Pokémon Showdown</title>
+    <link rel="icon" href="icon48.png" />
+    <link rel="stylesheet" href="client/style/font-awesome.css" />
+    <link rel="stylesheet" href="practice.css" />
+    <script src="appearance.js"></script>
+    <script type="module" src="practice.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <img class="logo" alt="Pokémon Showdown" src="client/pokemonshowdownbeta@2x.png" />
+      <nav class="tabs" aria-label="Rooms">
+        <button id="home" title="Go to Pokémon Showdown">
+          <i class="fa fa-home" aria-hidden="true"></i>Home
+        </button>
+        <button id="botsTab" aria-current="page"><i class="fa fa-gamepad" aria-hidden="true"></i>Bots</button>
+        <button id="battleTab" hidden><strong id="battleFormat"></strong><span id="matchup"></span></button>
+        <button id="closeBattle" title="Close battle" aria-label="Close battle" hidden>
+          <i class="fa fa-times" aria-hidden="true"></i>
+        </button>
+      </nav>
+      <div class="userbar">
+        <button id="cloud" title="Refresh cloud status" aria-live="polite">Checking cloud…</button>
+        <button class="tool" id="options" title="Display settings" aria-label="Display settings">
+          <i class="fa fa-cog"></i>
+        </button>
+      </div>
+    </header>
+    <main id="lobby">
+      <aside>
+        <div id="setup" class="menugroup">
+          <label for="format">Format:</label>
+          <select id="format">
+            <option value="gen9randombattle">[Gen 9] Random Battle</option>
+            <option value="gen9ou">[Gen 9] OU</option>
+            <option value="gen9anythinggoes">[Gen 9] Anything Goes</option>
+          </select>
+          <div id="randomTeam">
+            <b>Team:</b>
+            <div class="random">
+              <strong>Random team</strong>
+              <div class="icons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div id="teams" hidden>
+            <div class="teamHead">
+              <label for="playerTeam">Your team:</label><button id="import">Refresh teams</button>
+            </div>
+            <select id="playerTeam"></select>
+            <div id="teamStatus" role="status" hidden></div>
+            <textarea
+              spellcheck="false"
+              maxlength="8192"
+              id="player"
+              aria-label="Your team export"
+              placeholder="Paste a Showdown export"
+            ></textarea>
+            <label for="botTeam">Opponent’s team:</label>
+            <select id="botTeam"></select>
+            <textarea
+              spellcheck="false"
+              maxlength="8192"
+              id="bot"
+              aria-label="Bot team export"
+              placeholder="Paste a Showdown export"
+            ></textarea>
+          </div>
+          <b>Opponent:</b>
+          <div class="preview" aria-live="polite">
+            <img id="hero" alt="" />
+            <div><strong id="name"></strong><span id="model"></span><small id="level"></small></div>
+          </div>
+          <div id="error" role="alert" hidden></div>
+          <button id="start" class="menu main"><strong>Battle!</strong><small id="challenge"></small></button>
+          <div class="privacy"><i class="fa fa-lock" aria-hidden="true"></i> Private battle · Unrated</div>
+        </div>
+        <div class="menugroup shortcuts">
+          <a
+            class="menu"
+            href="https://play.pokemonshowdown.com/teambuilder"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Teambuilder</a
+          >
+          <button class="menu" id="help">How to play</button>
+        </div>
+        <div class="credit" id="credit"></div>
+      </aside>
+      <section class="room" aria-label="Opponent selection">
+        <div class="content">
+          <div id="resume" hidden>
+            Battle in progress <button id="return">Return to battle</button>
+          </div>
+          <div class="heading">
+            <h1>Practice against a bot</h1>
+            <nav class="formats" aria-label="Gen 9 formats">
+              <button data-format="gen9randombattle">Random Battle</button>
+              <button data-format="gen9ou">OU</button>
+              <button data-format="gen9anythinggoes">Anything Goes</button>
+            </nav>
+          </div>
+          <div id="roster"></div>
+          <footer>
+            <span id="notice"></span><a href="about.html" target="_blank">Privacy &amp; credits</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <section id="arena" hidden>
+      <div class="tools">
+        <span id="status" role="status"></span>
+        <button id="speed" aria-pressed="false">
+          <i class="fa fa-fast-forward" aria-hidden="true"></i> Fast mode
+        </button>
+        <button class="menu" id="again" hidden>Rematch</button>
+      </div>
+      <div id="stage"></div>
+    </section>
+    <dialog id="loading" aria-labelledby="loadingTitle">
+      <img id="loadingSprite" alt="" />
+      <h2 id="loadingTitle"></h2>
+      <p id="progress" role="status"></p>
+      <button id="cancel">Cancel</button>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Forfeit this battle?</h2>
+      <p>Forfeiting makes you lose the battle.</p>
+      <label><input type="checkbox" id="closeAfter" checked /> Close after forfeiting</label>
+      <button id="forfeit">Forfeit</button> <button id="stay">Cancel</button>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <form method="dialog">
+        <h2 id="settingsTitle">Display settings</h2>
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <label for="background">Background</label>
+        <select id="background"></select>
+        <div id="wallpaper"></div>
+        <small id="artist"></small>
+        <button>Done</button>
+      </form>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <form method="dialog">
+        <h2 id="guideTitle">How to play</h2>
+        <p>
+          Choose a format, then click <b>Play</b> beside a trainer. You can also select a trainer’s name and
+          click <b>Battle!</b>
+        </p>
+        <p>
+          <b>Random Battle</b> gives each side a new team. For <b>OU</b> or <b>Anything Goes</b>, pick two
+          teams from the dropdowns. Keep Showdown open and signed in to include account teams.
+          Click <b>Refresh teams</b> after saving changes. You can also paste exports or use the sample.
+          N plays OU only.
+        </p>
+        <p>
+          Choose a move or switch Pokémon each turn. Use the battle tab to return to a match if you’re
+          browsing other rooms. To forfeit, click the × on the battle tab and confirm.
+        </p>
+        <p>
+          Cloud opponents receive their own team and view of the battle. Local opponents play in Chrome. No
+          rating or account is involved.
+        </p>
+        <button>Got it</button>
+      </form>
+    </dialog>
+  </body>
+</html>

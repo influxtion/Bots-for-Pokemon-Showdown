@@ -1,0 +1,57 @@
+SHOWDOWN BOTS 1.0
+Chrome Web Store dashboard
+https://chrome.google.com/webstore/devconsole
+
+PACKAGE
+Upload Showdown-Bots-1.0.zip as-is. The other files here are for the listing only.
+
+STORE LISTING
+Use English. Upload icon128.png and the screenshots starting with trainer-room.png. Choose the closest available games category.
+
+Description
+
+Practice Gen 9 battles against seven computer opponents without affecting your ladder rating. Open Pokémon Showdown and click Challenge a bot, or launch Showdown Bots from the Chrome toolbar. Your bot battle opens in the same browser tab. Switch between Showdown rooms without leaving the match. No Showdown login is needed.
+
+• Start a Random Battle with generated teams.
+• Test a matchup in OU or Anything Goes. Choose a team for each side from your Showdown account or browser, paste an export, or use a sample team.
+• Pick a trainer by difficulty. Three opponents run in Chrome. Four use an online practice service with limited capacity and may require a wait.
+• Skip animations with Fast mode, switch between light and dark themes, and rematch after a battle.
+
+The practice service receives the cloud opponent’s team and its view of the battle. Your private player team export stays in the extension unless you also assign it to the opponent.
+
+Showdown Bots is an unofficial fan project. It is independent of Pokémon Showdown and The Pokémon Company.
+
+PRIVACY PRACTICES
+
+Single purpose
+
+Let users practice private, unrated Gen 9 battles against computer opponents from Pokémon Showdown.
+
+Host permissions
+
+The extension embeds private practice rooms and adds a Challenge a bot button on https://play.pokemonshowdown.com/ and lists browser and account teams through the open Showdown tab when the user chooses OU or Anything Goes. It uses the existing Showdown session to read the team list and fetch selected account teams. The battle interface can request artwork from that site. HTTPS and WSS access to 35-209-23-208.sslip.io lets the extension check availability, manage the queue, start and end sessions, and exchange game data with the cloud opponent.
+
+declarativeNetRequestWithHostAccess
+
+The existing practice service rejects WebSocket handshakes that include a browser Origin header. For a cloud match, the extension temporarily removes that header only from its embedded practice frame’s WebSocket handshake to the exact session URL. The rule is restricted to this extension ID, tab, URL and WebSocket request type. It is removed after the connection attempt. Ordinary website requests are unaffected.
+
+Remote code
+
+The extension packages its executable code locally. The online service makes opponent decisions and returns game data. The extension does not execute server responses as code.
+
+Data disclosure review for the publisher
+
+Review the data categories in the dashboard against the privacy policy and current server configuration. Consider website content for teams, gameplay inputs and battle events, and applicable data categories for IP addresses and operational logs. Account for the availability check and artwork requests even for local games. Review retention, rights to distribute assets, license obligations and all certifications before submitting. Publish the reviewed privacy policy on a public HTTPS page and enter that page’s URL.
+
+TEST INSTRUCTIONS
+
+No credentials are required. Open https://play.pokemonshowdown.com/ and click Challenge a bot under Battle!, or click the extension toolbar icon. Select Random Battle and click Play next to Brock. Choose a move. To end the battle, click the × on the battle tab and confirm Forfeit. To try the cloud service, choose Red in Random Battle with an available slot. For OU, pick the sample team for both sides and choose an opponent. Cloud games require internet access and may queue. End an existing match before starting another.
+
+DISTRIBUTION
+
+For a limited first release, choose Unlisted. Anyone with the link can install it. Use Public for a searchable listing. Disable automatic publication when submitting if you want to control the launch date.
+
+Google’s instructions
+https://developer.chrome.com/docs/webstore/publish
+https://developer.chrome.com/docs/webstore/cws-dashboard-privacy
+https://developer.chrome.com/docs/webstore/cws-dashboard-listing

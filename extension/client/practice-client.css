@@ -1,0 +1,45 @@
+/* The launcher gives the battle its own tab, with its own status and buttons, so the client's
+   header (logo, room tabs and their close buttons) is not shown. Closing a room from there left
+   the client with nothing open. Rooms fill the view instead. */
+#header {
+  display: none !important;
+}
+
+.ps-room {
+  top: 0 !important;
+}
+
+.ps-room .battle-log { bottom: 0; }
+.ps-room .battle-log-add { display: none !important; }
+
+/* The client's main menu (#mainmenu, renamed #room- once the client starts) only shows when no
+   battle is open: while connecting or between battles. Show a short status instead. */
+:is(#mainmenu, #room-) .mainmenuwrapper > * {
+  display: none !important;
+}
+
+:is(#mainmenu, #room-) .mainmenuwrapper::before {
+  display: block;
+  padding: 96px 24px 0;
+  text-align: center;
+  font-size: 15px;
+  color: #2b3a55;
+  content: "Choose New battle at the top to play another.";
+}
+
+.dark :is(#mainmenu, #room-) .mainmenuwrapper::before {
+  color: #d5deef;
+}
+
+html[data-practice-state="connecting"] :is(#mainmenu, #room-) .mainmenuwrapper::before {
+  content: "Connecting to practice\2026";
+}
+
+html[data-practice-state="ready"] :is(#mainmenu, #room-) .mainmenuwrapper::before {
+  content: "Starting a battle\2026";
+}
+
+html[data-practice-state="failed"] :is(#mainmenu, #room-) .mainmenuwrapper::before {
+  content: "The battle client disconnected.";
+}
+button[name="openTimer"],button[name="saveReplay"],button[name="closeAndRematch"],.replayDownloadButton,.battle-log .userlist,.battle-userlist,.battle-log .userlist-count {display:none!important}

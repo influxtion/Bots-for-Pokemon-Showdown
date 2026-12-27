@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Showdown Bots",
+  "version": "1.0",
+  "minimum_chrome_version": "120",
+  "description": "Challenge seven trainers in private Gen 9 battles from Pokémon Showdown. Play Random Battle, OU or Anything Goes.",
+  "permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://35-209-23-208.sslip.io/*",
+    "wss://35-209-23-208.sslip.io/*",
+    "https://play.pokemonshowdown.com/*"
+  ],
+  "action": {
+    "default_title": "Challenge a bot"
+  },
+  "background": {
+    "service_worker": "launch.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://play.pokemonshowdown.com/*"
+      ],
+      "js": [
+        "entry.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["practice.html", "client/practice-client.html"],
+      "matches": ["https://play.pokemonshowdown.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://play.pokemonshowdown.com; font-src 'self' data:; connect-src 'self' https://35-209-23-208.sslip.io wss://35-209-23-208.sslip.io; base-uri 'none'; frame-ancestors 'self' https://play.pokemonshowdown.com"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "16": "icon16.png",
+    "128": "icon128.png",
+    "32": "icon32.png"
+  }
+}
+

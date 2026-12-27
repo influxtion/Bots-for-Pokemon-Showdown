@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showdown Bots privacy policy</title>
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:17px/1.6 system-ui,sans-serif;color:#192d42}h1,h2{line-height:1.2}h2{font-size:1.25rem;margin:2rem 0 .5rem}p{margin:.5rem 0}header{border-bottom:2px solid #346393;padding-bottom:1rem}</style></head>
+<body><main><header><h1>Showdown Bots privacy policy</h1><p>Chrome extension · Version 1.0</p></header>
+<p>Showdown Bots lets you practice privately against computer opponents. The extension runs battles in Chrome. It does not require your Pokémon Showdown login, publish replays, or store a battle history.</p>
+<h2>On your device</h2>
+<p>The extension adds a challenge button to play.pokemonshowdown.com. When you select OU or Anything Goes or click Refresh teams, the extension lists browser teams and requests the team list from Showdown in an open tab. It uses your existing Showdown session and respects the team sync preference. The extension requests a full account team only when you select it. Team lists stay out of the bot service. Selecting a team copies it into the embedded practice room. Edits here leave your saved teams unchanged. You can also paste a team or use a sample.</p>
+<p>Display preferences are stored locally. Closing or reloading the Showdown browser tab discards the in-memory practice teams and match. Switching rooms keeps the match open. Removing the extension clears its local preferences. Your separate Showdown team library remains on the site.</p>
+<h2>Connections and opponents</h2>
+<p>Opening the lobby checks availability with the practice service at 35-209-23-208.sslip.io, hosted on Google Cloud. Battles can load artwork from play.pokemonshowdown.com. These connections expose your IP address to the receiving services. Brock, Barry and Youngster Joey choose their moves in Chrome.</p>
+<p>For Red, Cynthia, Blue and N, the practice service receives the opponent and format, the opponent’s team, and events visible to that opponent so it can choose moves. The player’s private team export is kept out of that request. If you assign a team to the opponent, that team is shared with the service. Avoid putting personal information in nicknames or team data.</p>
+<p>The extension uses encrypted HTTPS and WebSocket connections and temporary queue and session identifiers. To connect to the desktop practice service, it temporarily removes the Origin header from its own session’s WebSocket handshake. The rule is scoped to that tab and session.</p>
+<h2>Retention and support</h2>
+<p>Ending a match releases the session. Closing the tab disconnects it, and abandoned sessions and queue entries expire. The service uses operational logs for reliability and troubleshooting. Entries can include event types, format, opponent, counters and timings. The host limits its system journal to seven days and 200 MiB. Infrastructure providers can retain separate operational and error records.</p>
+<p>The extension has no advertising or analytics trackers. It uses game data to provide practice battles. For privacy questions or deletion requests, contact the developer through the Showdown Bots Chrome Web Store listing. Please avoid including private team exports or session identifiers.</p>
+</main></body></html>

@@ -1,0 +1,25 @@
+{
+  "name": "showdown-bots-extension",
+  "version": "1.0.0",
+  "description": "Private trainer battles for Chrome using the Showdown Evolved practice service.",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/privacy.mjs && node tests/game.cjs && node tests/lifecycle.cjs && node tests/teams.cjs && node tests/ui.cjs",
+    "test:cloud": "node tests/game.cjs foulplay foulplay-medium:gen9anythinggoes foulplay-casual:gen9ou metamon:gen9ou",
+    "test:entry": "node tests/entry.cjs",
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "devDependencies": {
+    "@pkmn/randoms": "0.11.3",
+    "@pkmn/sim": "0.11.3",
+    "esbuild": "0.28.2",
+    "events": "3.3.0",
+    "playwright-core": "1.66.1"
+  },
+  "type": "module"
+}
