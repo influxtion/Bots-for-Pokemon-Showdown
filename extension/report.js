@@ -2,6 +2,7 @@ const issues = 'https://github.com/influxtion/Bots-for-Pokemon-Showdown/issues/n
 
 // Team check errors can quote nicknames and sets. Issues are public, so leave those out.
 export function describe(reason) {
+  if (reason?.report) return reason.report;
   const text = String(reason?.message || reason).replace(/\s+/g, ' ');
   if (/^(?:Your|Bot) team — /.test(text)) return 'Team check failed';
   // Battle errors come from the iframe, where instanceof does not match.

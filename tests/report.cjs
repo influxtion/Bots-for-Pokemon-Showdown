@@ -36,6 +36,21 @@ const launch = require('./browser.cjs');
     assert.match(body, /Last error: Team check failed/);
     assert.doesNotMatch(body, /SecretNick|Garchomp/);
 
+    // Server errors can quote the bot's team, so only their status is reported.
+    const sessions = 'https://35-209-23-208.sslip.io/v1/sessions';
+    await page.route(sessions, route => route.fulfill({
+      status: 400,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: { error: { message: 'SecretNick cannot learn Splash.' } },
+    }));
+    await page.selectOption('#format', 'gen9randombattle');
+    await page.click('[aria-label="Play against Red"]');
+    await page.waitForFunction(() => document.querySelector('#error').textContent.includes('SecretNick'));
+    body = await draft(lobby);
+    assert.match(body, /Opponent: Red\nLast error: Cloud server error, HTTP 400\n/);
+    assert.doesNotMatch(body, /SecretNick|Splash/);
+    await page.unroute(sessions);
+
     // In a battle, from the toolbar and from chat.
     await page.selectOption('#format', 'gen9randombattle');
     await page.click('[aria-label="Play against Barry"]');
