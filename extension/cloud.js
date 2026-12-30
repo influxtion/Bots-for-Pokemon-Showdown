@@ -1,5 +1,9 @@
 const base = 'https://35-209-23-208.sslip.io/v1/';
 const token = /^[a-f0-9]{64}$/;
+// The service's own wording can quote a team. Show it to the player, but give bug reports a summary.
+function serverError(message, report) {
+  return Object.assign(Error(message), { report });
+}
 async function request(path, body) {
   const res = await fetch(base + path, {
     method: body ? 'POST' : 'GET',
@@ -10,7 +14,12 @@ async function request(path, body) {
     ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
   });
   const data = await res.json();
-  if (!res.ok) throw Error(data.error?.message || 'Cloud server unavailable. Try again shortly.');
+  if (!res.ok) {
+    throw serverError(
+      data.error?.message || 'Cloud server unavailable. Try again shortly.',
+      'Cloud server error, HTTP ' + res.status,
+    );
+  }
   return data;
 }
 export const capacity = () => request('info');
@@ -108,7 +117,9 @@ export class CloudSeat {
             clearTimeout(this.timer);
             resolve();
           }
-          if (msg.type === 'error') throw Error(msg.message || 'The bot stopped responding.');
+          if (msg.type === 'error') {
+            throw serverError(msg.message || 'The bot stopped responding.', 'Cloud engine error');
+          }
           if (msg.type === 'choice') {
             if (
               !/^\/(?:choose move [a-z0-9]{1,40}(?: terastallize)?|switch [1-6]|team [1-6]{1,6})$/.test(

@@ -113,7 +113,7 @@ export function lookupCommand(cmd, target) {
         '/eff Ice Beam, Garchomp · /coverage Ice, Ground',
         '/learn Garchomp, Spikes · /randbats Garchomp',
         '/move 1 · /move 1 tera · /switch 2 · /team 3 · /undo · /forfeit',
-        '/calc · /roll 100 · /clear · /help',
+        '/calc · /roll 100 · /bug · /clear · /help',
         'Chat stays in this battle. Bots do not reply. Type-based results ignore abilities and field effects.');
     default:
       return result('Command unavailable in practice. Type /help for the supported commands.');
