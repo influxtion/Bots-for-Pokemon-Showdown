@@ -58,7 +58,7 @@ function installPracticeChat(room) {
   hint();
   const log = room.$chatFrame[0];
   const commands = ['dt', 'data', 'weak', 'weakness', 'eff', 'effectiveness', 'coverage', 'learn', 'randbats',
-    'calc', 'move', 'switch', 'team', 'undo', 'forfeit', 'roll', 'help', 'clear'];
+    'calc', 'bug', 'move', 'switch', 'team', 'undo', 'forfeit', 'roll', 'help', 'clear'];
   room.handleTabComplete = () => {
     const value = input.value.toLowerCase();
     if (!/^[/!][a-z]+$/.test(value)) return false;
@@ -123,6 +123,13 @@ function installPracticeChat(room) {
         link.rel = 'noopener noreferrer';
         link.textContent = 'Open the damage calculator';
         write('Damage calculator · ').append(link);
+      } else if (cmd === 'bug' || cmd === 'report') {
+        const link = document.createElement('a');
+        link.href = window.bugReport();
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Write a report on GitHub';
+        write('Found a bug? · ').append(link);
       } else if (['move', 'switch', 'team', 'undo', 'forfeit', 'ff'].includes(cmd)) {
         action(cmd, target);
       } else {

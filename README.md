@@ -27,6 +27,10 @@ Select a saved Gen 9 team, paste a Showdown export, or try the sample team. For 
 - Click **×** on the battle tab and confirm **Forfeit** to end the match. For a rematch, uncheck **Close after forfeiting** before confirming.
 - Switching rooms keeps the match open. Closing or reloading the Chrome tab ends it.
 
+## Report a bug
+
+Click **Report a bug** on the trainer page or above a battle, or type `/bug` in the battle chat. A draft opens on GitHub with the version, format, opponent and last error filled in. Say what went wrong and submit it. You need a GitHub account, and reports are public.
+
 ## Privacy
 
 Brock, Barry, and Youngster Joey run in Chrome. Red, Cynthia, Blue, and N use a cloud service that receives the bot’s team and its view of the battle. Your team export stays in Chrome unless you assign it to the bot.

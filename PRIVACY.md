@@ -24,6 +24,10 @@ Choosing a move, switching Pokémon, or using a battle command changes the match
 
 The service uses temporary queue and match identifiers. Connections use HTTPS and secure WebSockets. To connect to the practice service, the extension temporarily removes the Origin header from its own WebSocket handshake for that tab and match URL. This rule does not affect ordinary web browsing.
 
+## Bug reports
+
+Clicking **Report a bug** or following the link from `/bug` opens a draft on GitHub in a separate tab. The link gives GitHub the extension and Chrome versions, your operating system, the format, the opponent, the turn number and the last error. It leaves out teams and chat. Nothing is posted unless you submit the draft. Submitted reports are public.
+
 ## Storage and deletion
 
 The extension saves display preferences locally. Removing it clears those preferences. Closing or reloading the Showdown tab discards the practice session, including the in-memory team copies and chat. Your separate Showdown team library remains intact.

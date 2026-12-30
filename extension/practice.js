@@ -1,4 +1,5 @@
 import { CloudSeat, capacity } from './cloud.js';
+import { describe, reportUrl } from './report.js';
 
 const $ = (id) => document.getElementById(id);
 const random = 'gen9randombattle';
@@ -425,8 +426,18 @@ function dispose() {
 function stop() {
   Promise.resolve(dispose()).then(refresh);
 }
+// A failed battle is discarded, so keep what a bug report needs until the next one starts.
+let failed;
+function battleDetails() {
+  return { format: formats[format], opponent: trainer.name, turn: active?.match?.game?.turn };
+}
+const bugReport = () => reportUrl((!active && failed) || battleDetails());
+for (const link of document.querySelectorAll('.report'))
+  for (const type of ['click', 'auxclick']) link.addEventListener(type, () => (link.href = bugReport()));
+
 function fail(session, reason) {
   if (session !== active) return;
+  failed = { ...battleDetails(), problem: describe(reason) };
   stop();
   error(
     reason instanceof TypeError
@@ -461,6 +472,7 @@ function setFast(value) {
 async function start() {
   if (active) return;
   const session = (active = {});
+  failed = null;
   const current = () => session === active;
   const status = (text) => {
     if (current()) $('progress').textContent = text;
@@ -536,6 +548,7 @@ async function start() {
       },
     }));
     client.lookupCommand = sim.lookupCommand;
+    client.bugReport = bugReport;
     client.confirmForfeit = () => {
       if (current() && !session.ended) $('closeBattle').click();
     };

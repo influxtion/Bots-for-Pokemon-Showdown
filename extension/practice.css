@@ -662,7 +662,8 @@ footer {
   border-bottom: 1px solid var(--line);
   gap: 6px;
 }
-.tools button {
+.tools button,
+.tools .report {
   font-size: 12px;
 }
 #status {
